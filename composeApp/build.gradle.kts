@@ -25,15 +25,19 @@ kotlin {
             implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.12")
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
         }
-        androidMain.dependencies {
-            implementation("io.ktor:ktor-client-okhttp:2.3.12")
-            implementation("androidx.activity:activity-compose:1.9.3")
-            implementation("dev.ffmpegkit-maintained:yt-dlp-android-compat:2.0.2")
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+        val androidMain by getting {
+            dependencies {
+                implementation("io.ktor:ktor-client-okhttp:2.3.12")
+                implementation("androidx.activity:activity-compose:1.9.3")
+                implementation("dev.ffmpegkit-maintained:yt-dlp-android-compat:2.0.2")
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+            }
         }
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
-            implementation("io.ktor:ktor-client-cio:2.3.12")
+        val desktopMain by getting {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+                implementation("io.ktor:ktor-client-cio:2.3.12")
+            }
         }
     }
 }
@@ -48,10 +52,9 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
-    }
-
-    ndk {
-        abiFilters += listOf("arm64-v8a", "x86_64")
+        ndk {
+            abiFilters.addAll(listOf("arm64-v8a", "x86_64"))
+        }
     }
 
     packaging {
