@@ -1,195 +1,139 @@
-# 🎬 YT-Downloader Pro
+# YT Downloader
 
-[![Node.js](https://img.shields.io/badge/Node.js-v18+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-v5.0-000000?logo=express&logoColor=white)](https://expressjs.com/)
-[![yt-dlp](https://img.shields.io/badge/Engine-yt--dlp-FF0000?logo=youtube&logoColor=white)](https://github.com/yt-dlp/yt-dlp)
-[![FFmpeg](https://img.shields.io/badge/Converter-FFmpeg-007808?logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](#prerequisites)
-[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
+![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-EXE-0078D6?logo=windows&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)
 
-> **Fast, local, and modern YouTube media downloader with a sleek glassmorphic UI.**  
-> *Created by Cyrus.*
+A local media downloader with a glassmorphic web interface, an on-device Android
+client, and a Windows desktop client.
 
----
+> Download only media you own or have permission to save. Respect each platform's
+> terms of service and applicable copyright laws.
 
-## ✨ Features
+## Downloads
 
-- **🎬 High-Quality Video Downloads**
-  - Download single videos as MP4.
-  - Automatically parses available video streams and resolutions (e.g. 1080p, 720p, 480p, 360p, or best available).
-  - Automatically merges high-resolution video and audio streams using FFmpeg.
+Every push to `main` runs the **Build Kotlin clients** workflow on GitHub Actions.
+After it completes, open the workflow run and download one of these artifacts:
 
-- **🎵 Studio-Quality Audio Extraction**
-  - Extract and convert audio tracks directly into high-fidelity MP3.
-  - Choose custom bitrates (320 kbps, 256 kbps, 192 kbps, 128 kbps, 96 kbps, 64 kbps).
-  - Automatically embeds official artwork/thumbnails and ID3 metadata.
+| Artifact | Platform | Notes |
+| --- | --- | --- |
+| `yt-downloader-apk` | Android | Installable debug APK, built and signed by GitHub Actions |
+| `yt-downloader-windows-exe` | Windows | Compose Desktop EXE distribution |
 
-- **✂️ Precision Video Trimming & Cutting**
-  - Interactive dual-thumb range slider to set custom start and end points.
-  - Direct timecode input with auto-formatting (`HH:MM:SS` or `MM:SS`).
-  - Downloads **only** the selected time range using `yt-dlp --download-sections`, saving bandwidth and disk space.
+The Android APK runs yt-dlp on the phone and does not require the Node server.
+The Windows client connects to the local Node server at `127.0.0.1:3789`.
 
-- **📑 Full Playlist Queue Support**
-  - Automatically detects YouTube playlist URLs.
-  - Queue interface showing titles, thumbnails, and item counts.
-  - Batch "Start All" downloading with individual item progress indicators.
+## Features
 
-- **📁 Native Windows File & Folder Picker**
-  - Integrated PowerShell dialogs (`pick-folder.ps1` and `pick-folder-only.ps1`) for native Windows Save As and Folder Browser selection.
-  - Choose exact destination folders and filenames right from the browser.
+- MP4 video downloads with selectable quality.
+- MP3 audio extraction and bitrate selection.
+- Playlist queue support in the web and Windows client.
+- Video trimming with start and end timecodes.
+- Live download progress and logs.
+- Native Android downloader with an embedded yt-dlp runtime.
+- Windows desktop packaging through Compose Multiplatform.
+- GitHub Actions builds for APK and EXE artifacts.
 
-- **⚡ Real-Time Progress & Logs**
-  - Live progress bar, percentage, download speed, ETA, and console logs via Server-Sent Events (SSE).
+## Project structure
 
-- **🔄 One-Click yt-dlp Updater**
-  - Keep `yt-dlp.exe` updated with the latest fixes for YouTube format and signature changes directly from the web UI.
-
-- **🚀 Instant 1-Click Launch**
-  - Included `Start-Downloader.bat` script installs dependencies, terminates any lingering server instances, boots the app, and opens your default browser automatically.
-
----
-
-## 🛠️ Tech Stack
-
-- **Backend:** Node.js, Express, Server-Sent Events (SSE), Child Process (`spawn`/`exec`)
-- **Frontend:** Vanilla HTML5, Modern CSS3 (Glassmorphism, responsive design, animations), Vanilla JavaScript
-- **Core Binaries:** `yt-dlp.exe` & `ffmpeg.exe` (downloaded by user, placed in root)
-- **Windows Integration:** PowerShell STA Form Dialogs (`SaveFileDialog` & `FolderBrowserDialog`)
-
----
-
-## 📂 Project Structure
-
-```plaintext
-yt-dlp-video-downloader/
-├── public/
-│   ├── index.html            # Main web interface
-│   ├── style.css             # Glassmorphism UI styling & animations
-│   └── script.js             # Client application logic, slider, SSE handlers
-├── server.js                 # Express server & API endpoints
-├── pick-folder.ps1           # Windows SaveFileDialog helper script
-├── pick-folder-only.ps1      # Windows FolderBrowserDialog helper script
-├── Start-Downloader.bat      # One-click desktop launcher
-├── yt-dlp.exe                # yt-dlp binary (downloaded separately)
-├── ffmpeg.exe                # FFmpeg binary (downloaded separately)
-├── package.json              # Project dependencies and configuration
-├── .gitignore                # Git ignore rules for media and binaries
-└── README.md                 # Project documentation
+```text
+.
+├── composeApp/                         # Kotlin Multiplatform clients
+│   └── src/
+│       ├── commonMain/                  # Shared Compose UI and engine contract
+│       ├── androidMain/                 # On-device Android yt-dlp engine
+│       └── desktopMain/                 # Windows client and server adapter
+├── public/                             # Existing web interface
+├── server.js                           # Express download API
+├── pick-folder.ps1                     # Windows Save As dialog
+├── pick-folder-only.ps1                # Windows folder picker
+├── Start-Downloader.bat                # Windows web-client launcher
+├── .github/workflows/build-kotlin.yml  # APK and EXE workflow
+├── build.gradle.kts                    # Root Kotlin build configuration
+└── settings.gradle.kts                 # Gradle project settings
 ```
 
----
+## Android APK
 
-## 🚀 Getting Started
+The Android client downloads directly on the device. It does not need `server.js`,
+`yt-dlp.exe`, `ffmpeg.exe`, or a Windows computer.
 
-### Prerequisites
+Downloads are stored in the app's private Downloads directory. The embedded
+Android yt-dlp library currently supports `arm64-v8a` and `x86_64` devices.
 
-- **Operating System:** Windows 10 / 11
-- **Node.js:** [Node.js (v18 or higher)](https://nodejs.org/) installed and available in your `PATH`. *(Express 5 requires Node 18+)*
+### Build locally
 
+Open the project in Android Studio, or run:
 
----
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/Cyrus-Hackman/yt-dlp-video-downloader.git
-cd yt-dlp-video-downloader
+```powershell
+gradle :composeApp:assembleDebug
 ```
 
----
+The APK is generated at:
 
-### Step 2: Download Required Executables (`yt-dlp.exe` & `ffmpeg.exe`)
+```text
+composeApp/build/outputs/apk/debug/composeApp-debug.apk
+```
 
-Because executables are not hosted in the Git repository, download them directly from their official sources and place them into the root folder of this project (`yt-dlp-video-downloader/` alongside `server.js`):
+### Build with GitHub Actions
 
-#### 1. Download `yt-dlp.exe`
-- **Direct Download:** [https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe)
-- Place `yt-dlp.exe` directly in the project folder.
+1. Push the project to GitHub.
+2. Open the **Actions** tab.
+3. Select **Build Kotlin clients**.
+4. Run the workflow or wait for a push to `main`.
+5. Download the `yt-downloader-apk` artifact.
 
-#### 2. Download `ffmpeg.exe`
-- **Official Builds:** Download a Windows build from [Gyan.dev FFmpeg Builds](https://www.gyan.dev/ffmpeg/builds/) (e.g. `ffmpeg-release-essentials.zip`) or [BtbN FFmpeg Releases](https://github.com/BtbN/FFmpeg-Builds/releases).
-- Open the downloaded `.zip` archive, go to the `bin/` folder, and extract **`ffmpeg.exe`** into the project folder.
+## Windows EXE
 
-> [!TIP]
-> **Quick PowerShell Download (Optional):**  
-> You can download and place both files automatically by running PowerShell in the project directory:
-> ```powershell
-> # Download yt-dlp.exe
-> Invoke-WebRequest -Uri "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe" -OutFile "yt-dlp.exe"
-> 
-> # Download and extract ffmpeg.exe
-> Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile "ffmpeg.zip"
-> Expand-Archive -Path "ffmpeg.zip" -DestinationPath "ffmpeg-temp"
-> Get-ChildItem -Path "ffmpeg-temp" -Filter "ffmpeg.exe" -Recurse | Copy-Item -Destination "ffmpeg.exe"
-> Remove-Item -Recurse -Force "ffmpeg.zip", "ffmpeg-temp"
-> ```
+The Windows client uses the existing Express server as its download engine. Make
+sure `yt-dlp.exe` and `ffmpeg.exe` are in the repository root when running the
+server locally.
 
----
+### Start the web client
 
-### Step 3: Run the Application
+Double-click `Start-Downloader.bat`, or run:
 
-#### Option A: Quick Launch (Recommended)
-Simply double-click the **`Start-Downloader.bat`** file in the root directory. It will:
-1. Automatically run `npm install` if `node_modules` is missing.
-2. Terminate any previous Node processes running on port 3789.
-3. Launch the server (`node server.js`).
-4. Automatically open `http://localhost:3789` in your web browser.
+```powershell
+npm install
+node server.js
+```
 
-#### Option B: Manual Launch
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the server:
-   ```bash
-   node server.js
-   ```
-3. Open your browser and go to:
-   ```
-   http://localhost:3789
-   ```
+Then open <http://localhost:3789>.
 
----
+### Build the EXE locally
 
-## 📖 How to Use
+On Windows with Java 17 and Gradle installed:
 
-1. **Enter URL:** Paste a YouTube video or playlist link into the input box and click the search icon.
-2. **Select Options:**
-   - Choose format (**MP4 Video** or **MP3 Audio**).
-   - Select desired **Resolution** (for video) or **Bitrate** (for audio).
-3. **(Optional) Trim Clip:** Toggle the scissors icon to open the trimmer and drag the dual slider handles or type start/end timestamps.
-4. **Choose Destination:** Click **Download Media** — a native Windows dialog will prompt you to choose where to save the file.
-5. **Monitor:** Watch real-time download progress, transfer speed, and completion status.
+```powershell
+gradle :composeApp:packageExe
+```
 
----
+The EXE distribution is generated under:
 
-## 🔌 API Reference
+```text
+composeApp/build/compose/binaries/main/exe/
+```
 
-| Endpoint | Method | Description |
-| :--- | :--- | :--- |
-| `/api/info` | `POST` | Fetches metadata, available resolutions, and audio formats for a video. |
-| `/api/playlist-info` | `POST` | Fetches flat playlist metadata and list of videos. |
-| `/api/select-folder` | `GET` | Invokes native Windows `SaveFileDialog` via PowerShell. |
-| `/api/select-folder-only` | `GET` | Invokes native Windows `FolderBrowserDialog` via PowerShell. |
-| `/api/download` | `GET` | Initiates media download and streams real-time progress via SSE. |
-| `/api/update-ytdlp` | `GET` | Runs `yt-dlp -U` and streams the output via SSE. |
+## GitHub Actions
 
----
+The workflow has two jobs:
 
-## 📝 License
+- `android` builds the installable debug APK with `assembleDebug`.
+- `windows-exe` packages the Windows EXE with `packageExe`.
 
-This project is licensed under the ISC License.
+Both jobs use Java 17 and Gradle 8.10.2. Build output is uploaded as a workflow
+artifact rather than committed to the repository.
 
-## Kotlin APK and Windows EXE
+## Android limitations
 
-This repository also contains a Kotlin Multiplatform client in `composeApp/`.
-The Android APK embeds an Android-compatible yt-dlp/Python runtime and downloads
-directly on the phone. The Windows EXE uses the existing local Express/yt-dlp server.
+The Android client uses a bundled yt-dlp runtime, so the APK is considerably
+larger than a normal Compose application. Websites can change their protections,
+geo-restrictions, authentication requirements, or download policies at any time.
+The bundled yt-dlp version is updated by changing the
+`yt-dlp-android-compat` dependency in `composeApp/build.gradle.kts`.
 
-- Android: build the installable debug APK with `:composeApp:assembleDebug`.
-- Windows: build with `:composeApp:packageExe` on Windows.
-- GitHub Actions: the `Build Kotlin clients` workflow publishes both artifacts.
+## License
 
-The Android build supports arm64 and x86_64 devices and stores downloads in the
-app's private Downloads folder. The embedded yt-dlp version is updated by changing
-the `yt-dlp-android-compat` dependency version.
+This project is licensed under the ISC License. The Android yt-dlp dependency and
+its bundled third-party components retain their own licenses and notices.
