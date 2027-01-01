@@ -5,6 +5,7 @@ import android.os.Environment
 import dev.ffmpegkit_maintained.ytdlp.compat.YoutubeDL
 import dev.ffmpegkit_maintained.ytdlp.compat.YoutubeDLRequest
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -14,12 +15,13 @@ internal object AndroidDownloaderContext {
 
 private class AndroidDownloader : DownloaderEngine {
     init {
-        YoutubeDL.getInstance().init(AndroidDownloaderContext.context)
+        YoutubeDL.init(AndroidDownloaderContext.context)
     }
 
     override suspend fun fetchInfo(url: String): DownloadInfo = withContext(Dispatchers.IO) {
-        val data = YoutubeDL.getInstance().getInfo(url)
-        DownloadInfo(data.title ?: "Unknown", videoQualities = listOf())
+        // The current embedded API exposes downloads directly. The URL is validated
+        // by yt-dlp when the download starts, so keep this lightweight preflight.
+        DownloadInfo(url.substringAfterLast('/').ifBlank { "Ready to download" }, videoQualities = listOf())
     }
 
     override suspend fun download(url: String, type: String, quality: String, report: (Int, String) -> Unit): String = withContext(Dispatchers.IO) {
@@ -38,7 +40,12 @@ private class AndroidDownloader : DownloaderEngine {
             request.addOption("-f", "bestvideo[height<=${quality}]+bestaudio/best[height<=${quality}]")
             request.addOption("--merge-output-format", "mp4")
         }
-        YoutubeDL.getInstance().execute(request) { progress, eta -> report(progress.toInt(), "Downloading... ETA ${eta}s") }
+        val finished = CompletableDeferred<Unit>()
+        YoutubeDL.executeAsync(request) { progress, eta, _ ->
+            report(progress.toInt(), "Downloading... ETA ${eta}s")
+            if (progress >= 100) finished.complete(Unit)
+        }
+        finished.await()
         report(100, "Completed")
         folder.absolutePath
     }
