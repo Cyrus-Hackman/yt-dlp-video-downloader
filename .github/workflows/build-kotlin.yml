@@ -1,0 +1,42 @@
+name: Build Kotlin clients
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle :composeApp:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yt-downloader-apk
+          path: composeApp/build/outputs/apk/debug/*.apk
+
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle :composeApp:packageExe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yt-downloader-windows-exe
+          path: composeApp/build/compose/binaries/main/exe/*.exe
