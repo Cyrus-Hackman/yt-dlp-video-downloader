@@ -186,6 +186,18 @@ Open <http://localhost:3789>, or double-click `Start-Downloader.bat`.
 - Websites can change their authentication, geo-restriction, or anti-bot rules;
   download success is not guaranteed for every URL.
 - The Windows server needs `yt-dlp.exe` and `ffmpeg.exe` available locally.
+- Privacy details are available in [PRIVACY.md](PRIVACY.md).
+
+## 🔐 Google Play and Play Protect
+
+The GitHub artifact is currently a debug APK intended for testing. A debug APK is
+signed with a development certificate and is not the same as a Play Store release;
+Android may show an unverified-app warning when it is installed outside Google
+Play. That warning is not evidence that this app collects data.
+
+For public distribution, configure a release keystore, sign the release build,
+upload it through Google Play Console, and complete Google's Data safety form.
+Never commit a keystore or its passwords to this repository.
 
 ## 📄 License
 
