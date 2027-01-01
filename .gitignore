@@ -5,6 +5,12 @@ npm-debug.log*
 # Executables
 *.exe
 
+# Kotlin/Gradle build output
+.gradle/
+build/
+composeApp/build/
+local.properties
+
 # Downloaded Media Files
 *.mp3
 *.mp4
