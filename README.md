@@ -179,3 +179,17 @@ Simply double-click the **`Start-Downloader.bat`** file in the root directory. I
 ## 📝 License
 
 This project is licensed under the ISC License.
+
+## Kotlin APK and Windows EXE
+
+This repository also contains a Kotlin Multiplatform client in `composeApp/`.
+The Android APK embeds an Android-compatible yt-dlp/Python runtime and downloads
+directly on the phone. The Windows EXE uses the existing local Express/yt-dlp server.
+
+- Android: build the installable debug APK with `:composeApp:assembleDebug`.
+- Windows: build with `:composeApp:packageExe` on Windows.
+- GitHub Actions: the `Build Kotlin clients` workflow publishes both artifacts.
+
+The Android build supports arm64 and x86_64 devices and stores downloads in the
+app's private Downloads folder. The embedded yt-dlp version is updated by changing
+the `yt-dlp-android-compat` dependency version.
