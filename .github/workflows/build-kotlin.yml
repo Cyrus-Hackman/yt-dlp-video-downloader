@@ -3,6 +3,7 @@ name: Build Kotlin clients
 on:
   push:
     branches: [main, master]
+    tags: ['v*.*.*']
   pull_request:
   workflow_dispatch:
 
@@ -40,3 +41,32 @@ jobs:
         with:
           name: yt-downloader-windows-exe
           path: composeApp/build/compose/binaries/main/exe/*.exe
+
+  release:
+    name: Create GitHub Release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [android, windows-exe]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: yt-downloader-apk
+          path: release-assets
+
+      - name: Download Windows EXE artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: yt-downloader-windows-exe
+          path: release-assets
+
+      - name: Create GitHub Release and attach files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release-assets/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "YT Downloader ${GITHUB_REF_NAME}" \
+            --generate-notes
