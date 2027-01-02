@@ -1,0 +1,10 @@
+[33mfceb111[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Add Windows desktop downloader
+[33m2870ca1[m Add Android on-device downloader
+[33mf5f0c2b[m Add shared downloader UI
+[33m33ae31c[m Add shared downloader engine interface
+[33m4daf837[m Configure Kotlin Multiplatform app
+[33m2911325[m Add GitHub Actions APK and EXE builds
+[33mdd0fe21[m Add Gradle project settings
+[33ma650686[m Add Kotlin root build configuration
+[33md72af64[m Document Kotlin Android and Windows builds
+[33m14ca48d[m Update ignore rules for Kotlin builds
