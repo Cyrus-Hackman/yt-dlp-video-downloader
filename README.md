@@ -8,7 +8,7 @@ A sleek, local-first media downloader with a glassmorphic web experience,
 a native Android APK, and a Windows desktop EXE.
 
 <p>
-  <a href="../../actions/workflows/build-kotlin.yml"><img src="https://img.shields.io/github/actions/workflow/status/Cyrus-Hackman/yt-dlp-video-downloader/build-kotlin.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build status"></a>
+  <a href="https://github.com/Cyrus-Hackman/yt-dlp-video-downloader/actions/workflows/build-kotlin.yml"><img src="https://img.shields.io/github/actions/workflow/status/Cyrus-Hackman/yt-dlp-video-downloader/build-kotlin.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build status"></a>
   <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android APK">
   <img src="https://img.shields.io/badge/Windows-EXE-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows EXE">
   <img src="https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin Multiplatform">
@@ -60,7 +60,7 @@ the finished files.
 
 <div align="center">
 
-### [⬇️ Open Releases](../../releases)
+### [⬇️ Open Releases](https://github.com/Cyrus-Hackman/yt-dlp-video-downloader/releases)
 
 </div>
 
@@ -71,6 +71,16 @@ the finished files.
 
 The Android APK currently targets `arm64-v8a` and `x86_64` devices. It includes
 an Android-compatible yt-dlp runtime and does not require the Windows server.
+
+### Current release
+
+The latest release tag is **`v1.0.2`**. If it is not visible yet, push the tag
+after committing your changes:
+
+```powershell
+git tag v1.0.2
+git push origin v1.0.2
+```
 
 ## 🧭 How it works
 
@@ -134,13 +144,13 @@ Create a new release with a semantic version tag:
 
 ```powershell
 git add .
-git commit -m "Prepare release v1.0.1"
+git commit -m "Prepare release v1.0.2"
 git push origin main
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.2
+git push origin v1.0.2
 ```
 
-The tag must use the format `vMAJOR.MINOR.PATCH`, for example `v1.0.1`.
+The tag must use the format `vMAJOR.MINOR.PATCH`, for example `v1.0.2`.
 
 ## 🪟 Windows setup
 
